@@ -406,7 +406,7 @@
 },
 {
 "en": "Mines",
-"ja": "鉱山",
+"ja": "地雷",
 "keep": false
 },
 {
@@ -426,7 +426,112 @@
 },
 {
 "en": "Troezen Arms",
-"ja": "トロイゼン亭",
+"ja": "トロイゼン・アームズ亭",
+"keep": true
+},
+{
+"en": "Amethyst Scarab",
+"ja": "紫水晶のスカラベ",
+"keep": true
+},
+{
+"en": "Breastplate of the Anvil",
+"ja": "金床の胸当て",
+"keep": true
+},
+{
+"en": "Build Boltflinger",
+"ja": "ボルト射出器製作",
+"keep": true
+},
+{
+"en": "Charm",
+"ja": "魅了",
+"keep": true
+},
+{
+"en": "Corruption Zephyrs.",
+"ja": "堕落のゼファー",
+"keep": true
+},
+{
+"en": "Enchanted Anvil",
+"ja": "魔法の金床",
+"keep": true
+},
+{
+"en": "Iron Pot",
+"ja": "鉄鍋",
+"keep": true
+},
+{
+"en": "Kyan's Drake",
+"ja": "キャンのドレイク",
+"keep": true
+},
+{
+"en": "Lavonne",
+"ja": "ラヴォンヌ",
+"keep": true
+},
+{
+"en": "Minelayer Construct",
+"ja": "地雷敷設の魔造兵",
+"keep": true
+},
+{
+"en": "Mountain Monitor",
+"ja": "山のオオトカゲ",
+"keep": true
+},
+{
+"en": "Oak Pitch",
+"ja": "樫の樹脂",
+"keep": true
+},
+{
+"en": "Plate",
+"ja": "皿",
+"keep": true
+},
+{
+"en": "Potion of Health",
+"ja": "体力の薬",
+"keep": true
+},
+{
+"en": "Scales",
+"ja": "天秤",
+"keep": true
+},
+{
+"en": "Seer Dan'Lerth",
+"ja": "占い師ダンレルス",
+"keep": true
+},
+{
+"en": "Shadowstep",
+"ja": "影渡り",
+"keep": true
+},
+{
+"en": "Shaman Torkwin",
+"ja": "呪術師トルクウィン",
+"keep": true
+},
+{
+"en": "Tawon Shock Trooper",
+"ja": "タウォンの突撃兵",
+"keep": true
+},
+{
+"en": "Venomous Bolt Flinger",
+"ja": "毒矢の射出器",
+"keep": true
+},
+{
+"en": "Second Wind",
+"ja": "セカンドウインド",
 "keep": true
 }
 ]

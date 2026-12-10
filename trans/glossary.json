@@ -1151,7 +1151,7 @@
 },
 {
 "en": "Charm",
-"ja": "お守り",
+"ja": "魅了",
 "keep": true,
 "cat": "term in text"
 },
@@ -2057,7 +2057,7 @@
 },
 {
 "en": "Lavonne",
-"ja": "ラヴォン",
+"ja": "ラヴォンヌ",
 "keep": true,
 "cat": "term in text"
 },
@@ -2091,7 +2091,7 @@
 },
 {
 "en": "Mountain Monitor",
-"ja": "山の百人長",
+"ja": "山のオオトカゲ",
 "keep": true,
 "cat": "creature/person",
 "max_bytes": 19
@@ -3454,7 +3454,7 @@
 },
 {
 "en": "Mines",
-"ja": "鉱山",
+"ja": "地雷",
 "keep": false,
 "cat": "term in text"
 },
@@ -3567,7 +3567,7 @@
 },
 {
 "en": "Potion of Health",
-"ja": "生命の薬",
+"ja": "体力の薬",
 "keep": true,
 "cat": "item",
 "max_bytes": 25
@@ -3788,7 +3788,7 @@
 },
 {
 "en": "Scales",
-"ja": "鱗",
+"ja": "天秤",
 "keep": true,
 "cat": "item/object",
 "max_bytes": 19
@@ -3816,7 +3816,7 @@
 },
 {
 "en": "Second Wind",
-"ja": "第二の風",
+"ja": "セカンドウインド",
 "keep": true,
 "cat": "ability/skill",
 "max_bytes": 19
@@ -3850,7 +3850,7 @@
 },
 {
 "en": "Shadowstep",
-"ja": "影歩き",
+"ja": "影渡り",
 "keep": true,
 "cat": "ability/skill",
 "max_bytes": 19
@@ -4220,7 +4220,7 @@
 },
 {
 "en": "Troezen Arms",
-"ja": "トロイゼン亭",
+"ja": "トロイゼン・アームズ亭",
 "keep": true,
 "cat": "shop"
 },
@@ -4525,7 +4525,7 @@
 },
 {
 "en": "Amethyst Scarab",
-"ja": "紫水晶の甲虫",
+"ja": "紫水晶のスカラベ",
 "keep": true,
 "cat": "item",
 "max_bytes": 25
@@ -5210,7 +5210,7 @@
 },
 {
 "en": "Breastplate of the Anvil",
-"ja": "鉄床の胸当て",
+"ja": "金床の胸当て",
 "keep": true,
 "cat": "item",
 "max_bytes": 25
@@ -5362,7 +5362,7 @@
 },
 {
 "en": "Build Boltflinger",
-"ja": "ボルトフリンガー製作",
+"ja": "ボルト射出器製作",
 "keep": true,
 "cat": "skill"
 },
@@ -5978,7 +5978,7 @@
 },
 {
 "en": "Corruption Zephyrs.",
-"ja": "堕落の疾風",
+"ja": "堕落のゼファー",
 "keep": true,
 "cat": "quest title"
 },
@@ -6603,7 +6603,7 @@
 },
 {
 "en": "Enchanted Anvil",
-"ja": "魔法の鉄床",
+"ja": "魔法の金床",
 "keep": true,
 "cat": "object",
 "max_bytes": 19
@@ -7882,7 +7882,7 @@
 },
 {
 "en": "Iron Pot",
-"ja": "鉄の壺",
+"ja": "鉄鍋",
 "keep": true,
 "cat": "item",
 "max_bytes": 25
@@ -8114,7 +8114,7 @@
 },
 {
 "en": "Kyan's Drake",
-"ja": "カイアンのドレイク",
+"ja": "キャンのドレイク",
 "keep": true,
 "cat": "creature/person",
 "max_bytes": 19
@@ -8607,7 +8607,7 @@
 },
 {
 "en": "Minelayer Construct",
-"ja": "機雷の魔造兵",
+"ja": "地雷敷設の魔造兵",
 "keep": true,
 "cat": "creature/person",
 "max_bytes": 19
@@ -8766,7 +8766,7 @@
 },
 {
 "en": "Oak Pitch",
-"ja": "オークの樹脂",
+"ja": "樫の樹脂",
 "keep": true,
 "cat": "item",
 "max_bytes": 25
@@ -9103,7 +9103,7 @@
 },
 {
 "en": "Plate",
-"ja": "板金鎧",
+"ja": "皿",
 "keep": true,
 "cat": "item",
 "max_bytes": 25
@@ -10076,7 +10076,7 @@
 },
 {
 "en": "Seer Dan'Lerth",
-"ja": "占い師ダンレス",
+"ja": "占い師ダンレルス",
 "keep": true,
 "cat": "creature/person",
 "max_bytes": 19
@@ -10286,7 +10286,7 @@
 },
 {
 "en": "Shaman Torkwin",
-"ja": "トークウィン呪術師",
+"ja": "呪術師トルクウィン",
 "keep": true,
 "cat": "creature/person",
 "max_bytes": 19
@@ -11043,7 +11043,7 @@
 },
 {
 "en": "Tawon Shock Trooper",
-"ja": "タウォンの衝撃兵",
+"ja": "タウォンの突撃兵",
 "keep": true,
 "cat": "creature/person",
 "max_bytes": 19
@@ -11784,7 +11784,7 @@
 },
 {
 "en": "Venomous Bolt Flinger",
-"ja": "毒矢の投石兵",
+"ja": "毒矢の射出器",
 "keep": true,
 "cat": "creature",
 "max_bytes": 19

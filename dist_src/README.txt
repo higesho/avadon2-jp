@@ -50,6 +50,8 @@ Spiderweb Software の RPG「Avadon 2: The Corruption」（Steam 版）を日本
 
 
 ■ 更新履歴
+  v0.9.2（2026-12-11）
+    訳文を原文と一文ずつ突き合わせて見直し、約 170 か所を直しました。意味の取り違え（"No checking out"、"You let me down"、"I think I just shifted one of my toes"、"Construct gives power!" など）、抜けていた文、地の文での「お前」、人物の口調の食い違い（斥候、ヤニック、ヴァロ、タキタなど）、名前と用語の表記ゆれ（蛮人、ゼファー、異形、水盤、トロイゼン・アームズ亭など）が主な内容です。技の Second Wind は「セカンドウインド」に直しました。
   v0.9.1（2026-11-24）
     ウイルス対策ソフトに誤検知されにくいよう、配布版に不要だった試験用のコードを外し、DLL にバージョン情報を入れました。訳文は前の版と同じです。
 
