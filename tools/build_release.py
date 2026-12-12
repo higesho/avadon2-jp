@@ -8,7 +8,7 @@ GAME_ROOT:     a game-folder-shaped tree with the Japanese files built in.
 The DLL, ini and exe-string table are taken from this mod folder.
 Writes OUT_DIR/AvadonTBF_JP_<VERSION>.zip with
     dsound.dll, avadon2_jp.ini, avadon2_jp/jp_patch.bin, avadon2_jp/avadon2_jp_exe.tsv,
-    avadon2_jp/README.txt
+    avadon2_jp/avadon2_jp_exe_gog.map, avadon2_jp/README.txt
 """
 import os
 import shutil
@@ -36,7 +36,9 @@ def main(argv):
     shutil.copy2(os.path.join(MOD, 'dsound.dll'), os.path.join(stage, 'dsound.dll'))
     shutil.copy2(os.path.join(SRC, 'avadon2_jp.ini'), os.path.join(stage, 'avadon2_jp.ini'))
     shutil.copy2(os.path.join(MOD, 'exe_strings.tsv'), os.path.join(data, 'avadon2_jp_exe.tsv'))
-    t = open(os.path.join(SRC, 'README.txt'), encoding='utf-8').read()
+    # string addresses of the GOG build (tools/a2_map_build.py)
+    shutil.copy2(os.path.join(MOD, 'avadon2_jp_exe_gog.map'), os.path.join(data, 'avadon2_jp_exe_gog.map'))
+    t =open(os.path.join(SRC, 'README.txt'), encoding='utf-8').read()
     t = t.replace('__VERSION__', version).replace('__PAGE_URL__', page).replace('\r\n', '\n').replace('\n', '\r\n')
     with open(os.path.join(data, 'README.txt'), 'w', encoding='utf-8-sig', newline='') as fh:
         fh.write(t)

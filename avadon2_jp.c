@@ -52,6 +52,23 @@ static const DWORD kSteamVa[I_COUNT] = {
     0x487760, 0x48b040, 0x40e190, 0x40ef00, 0x488c30, 0x6ae18c, 0x6ae190, 0x6ae188, 0x6add7c,
     0x4875e0, 0x5e3048, 0x6ae184, 0x5e209c, 0x5e20f0, 0x4c44b5,
     0x483078, 0x483084, 0x5c570c, 0x471ecc, 0x471ed3};
+// The GOG build (1.0.1, linked two days before the Steam one) has the same code at other
+// places (tools: re/gogfind.py derives these from the Steam layout).
+static const DWORD kGogVa[I_COUNT] = {
+    0x487450, 0x48ad30, 0x40e190, 0x40ef00, 0x488920, 0x6a9ce4, 0x6a9ce8, 0x6a9ce0, 0x6a98d4,
+    0x4872d0, 0x5e2048, 0x6a9cdc, 0x5e109c, 0x5e10f0, 0x4c42c5,
+    0x482d78, 0x482d84, 0x5c4768, 0x471bdc, 0x471be3};
+typedef struct
+{
+    const char *name;
+    const DWORD *va;
+    const char *strmap; // file mapping the tsv's (Steam) string addresses to this build, or NULL
+} BuildInfo;
+static const BuildInfo kBuilds[] = {
+    {"Steam", kSteamVa, NULL},
+    {"GOG", kGogVa, "avadon2_jp_exe_gog.map"},
+};
+static const BuildInfo *g_build;
 static DWORD g_va[I_COUNT]; // verified addresses (0 = not usable)
 
 #define A_DRAW_TEXT_RECT g_va[I_DRAW_TEXT] /* cdecl (port, rect{top,left}, rect{bottom,right}, str, mode, font code, r, g, b); replaced */
@@ -968,6 +985,84 @@ static DWORD find_string_rva(const char *s, int refs, const DWORD *used, int nUs
     return 0;
 }
 
+// Other builds (GOG): avadon2_jp_exe.tsv keeps the Steam addresses, and a map file gives
+// this build's address of each row ("steam va <tab> this va"), plus this build's English
+// and Japanese where the English differs (tools/a2_map_build.py makes it).
+typedef struct
+{
+    DWORD from, to;
+    char *en, *ja;
+} StrMapEnt;
+static StrMapEnt *g_bmap;
+static int g_bmapCount;
+
+static void load_build_map(const char *dir)
+{
+    char path[MAX_PATH];
+    FILE *f;
+    long size;
+    char *buf, *line, *next;
+    if (!g_build || !g_build->strmap)
+        return;
+    _snprintf(path, sizeof path, "%s\\%s", dir, g_build->strmap);
+    f = fopen(path, "rb");
+    if (!f)
+    {
+        jp_log("no %s: exe strings are looked up by their text\n", path);
+        return;
+    }
+    fseek(f, 0, SEEK_END);
+    size = ftell(f);
+    fseek(f, 0, SEEK_SET);
+    buf = (char *)malloc(size + 1);
+    fread(buf, 1, size, f);
+    buf[size] = 0;
+    fclose(f);
+    g_bmap = (StrMapEnt *)calloc(4096, sizeof *g_bmap);
+    for (line = buf; line && *line && g_bmapCount < 4096; line = next)
+    {
+        char *col[4] = {0}, *p;
+        int c = 0;
+        next = strchr(line, '\n');
+        if (next)
+            *next++ = 0;
+        if ((p = strchr(line, '\r')) != NULL)
+            *p = 0;
+        if (strncmp(line, "0x", 2) != 0)
+            continue; // header or blank
+        col[0] = line;
+        for (p = line; *p && c < 3; p++)
+            if (*p == '\t')
+            {
+                *p = 0;
+                col[++c] = p + 1;
+            }
+        if (c < 1)
+            continue;
+        g_bmap[g_bmapCount].from = strtoul(col[0], NULL, 16);
+        g_bmap[g_bmapCount].to = strtoul(col[1], NULL, 16);
+        if (c >= 3)
+        {
+            unescape(col[2]);
+            unescape(col[3]);
+            g_bmap[g_bmapCount].en = col[2];
+            g_bmap[g_bmapCount].ja = col[3];
+        }
+        g_bmapCount++;
+    }
+    // buf stays allocated: the entries point into it
+    jp_log("%s: %d string addresses for the %s build\n", g_build->strmap, g_bmapCount, g_build->name);
+}
+
+static StrMapEnt *build_map_find(DWORD va)
+{
+    int i;
+    for (i = 0; i < g_bmapCount; i++)
+        if (g_bmap[i].from == va)
+            return &g_bmap[i];
+    return NULL;
+}
+
 static void load_exe_strings(const char *dir)
 {
     DWORD *used = (DWORD *)calloc(4096, sizeof(DWORD)); // RVAs of strings already taken
@@ -981,6 +1076,7 @@ static void load_exe_strings(const char *dir)
     IMAGE_NT_HEADERS *nt = (IMAGE_NT_HEADERS *)(g_base + dos->e_lfanew);
     DWORD imageSize = nt->OptionalHeader.SizeOfImage;
 
+    load_build_map(dir);
     _snprintf(path, sizeof path, "%s\\avadon2_jp_exe.tsv", dir);
     f = fopen(path, "rb");
     if (!f)
@@ -1023,6 +1119,20 @@ static void load_exe_strings(const char *dir)
         unescape(col[3]);
         unescape(col[4]);
         va = strtoul(col[0], NULL, 16);
+        if (g_bmapCount)
+        {
+            // another build: its own address (and, where it differs, its own English)
+            StrMapEnt *m = build_map_find(va);
+            if (m)
+            {
+                va = m->to;
+                if (m->en)
+                {
+                    col[3] = m->en;
+                    col[4] = m->ja;
+                }
+            }
+        }
         rva = va - 0x400000;
         if (g_forceScan || va < 0x400000 || rva >= imageSize || strcmp((char *)g_base + rva, col[3]) != 0)
         {
@@ -1800,43 +1910,78 @@ static DWORD rel_target(DWORD va) // unrelocated target of the call rel32 at va
     return (DWORD)(p + 5) + *(DWORD *)(p + 1) - (DWORD)g_base + 0x400000;
 }
 
-// Fills g_va. Returns 1 when everything needed for Japanese text is in place.
-static int resolve_addresses(int forceScan)
+// Fills g_va from one build's table and checks it. Returns 1 when everything needed for
+// Japanese text is in place. With verbose, every mismatch is logged.
+static int check_build(const DWORD *tab, int verbose)
 {
     int i, ok = 1;
-    (void)forceScan;
-    memcpy(g_va, kSteamVa, sizeof g_va);
+    IMAGE_DOS_HEADER *dos = (IMAGE_DOS_HEADER *)g_base;
+    IMAGE_NT_HEADERS *nt = (IMAGE_NT_HEADERS *)(g_base + dos->e_lfanew);
+    DWORD imageSize = nt->OptionalHeader.SizeOfImage;
+    memcpy(g_va, tab, sizeof g_va);
+    for (i = 0; i < I_COUNT; i++)
+        if (tab[i] < 0x401000 || tab[i] - 0x400000 + 16 > imageSize)
+            return 0; // not even inside this exe
     for (i = 0; i < (int)(sizeof kChecks / sizeof kChecks[0]); i++)
-        if (memcmp(VA(kSteamVa[kChecks[i].idx]), kChecks[i].bytes, kChecks[i].len) != 0)
+        if (memcmp(VA(tab[kChecks[i].idx]), kChecks[i].bytes, kChecks[i].len) != 0)
         {
-            jp_log("unexpected code at %s (%06x)\n", kAddrName[kChecks[i].idx], kSteamVa[kChecks[i].idx]);
+            if (verbose)
+                jp_log("unexpected code at %s (%06x)\n", kAddrName[kChecks[i].idx], tab[kChecks[i].idx]);
             g_va[kChecks[i].idx] = 0;
         }
-    // the draw routine must use the font tables and globals we expect
-    if (g_va[I_DRAW_TEXT] && (*(DWORD *)VA(0x487934) != (DWORD)VA(A_FONT0) || *(DWORD *)VA(0x487953) != (DWORD)VA(A_LINE_ACC) ||
-                              rel_target(0x487821) != A_NAME_SUBST || rel_target(0x487d0f) != A_DRAW_ASCII))
+    // the draw routine must use the font tables and globals we expect (offsets inside the
+    // functions are the same in every build)
+#define DT(o) (A_DRAW_TEXT_RECT + ((o) - 0x487760))
+#define DA(o) (A_DRAW_ASCII + ((o) - 0x48b040))
+    if (g_va[I_DRAW_TEXT] && (*(DWORD *)VA(DT(0x487934)) != (DWORD)VA(A_FONT0) || *(DWORD *)VA(DT(0x487953)) != (DWORD)VA(A_LINE_ACC) ||
+                              rel_target(DT(0x487821)) != A_NAME_SUBST || rel_target(DT(0x487d0f)) != A_DRAW_ASCII))
     {
-        jp_log("draw_text does not use the expected font / line / name / ascii routines\n");
+        if (verbose)
+            jp_log("draw_text does not use the expected font / line / name / ascii routines\n");
         g_va[I_DRAW_TEXT] = 0;
     }
-    if (g_va[I_DRAW_ASCII] && (*(DWORD *)VA(0x48b068) != (DWORD)VA(A_FONT0) || *(DWORD *)VA(0x48b064) != (DWORD)VA(A_CUR_FONT) ||
-                               *(DWORD *)VA(0x48b0f5) != (DWORD)VA(A_CHARMAP) || *(DWORD *)VA(0x48b2cb) != (DWORD)VA(A_FONT_TEX) ||
-                               *(DWORD *)VA(0x48b04f) != (DWORD)VA(A_PEN_X) || *(DWORD *)VA(0x48b05a) != (DWORD)VA(A_PEN_Y) ||
-                               rel_target(0x48b2d0) != A_BLIT || rel_target(0x48b2a9) != A_SET_TINT))
+    if (g_va[I_DRAW_ASCII] && (*(DWORD *)VA(DA(0x48b068)) != (DWORD)VA(A_FONT0) || *(DWORD *)VA(DA(0x48b064)) != (DWORD)VA(A_CUR_FONT) ||
+                               *(DWORD *)VA(DA(0x48b0f5)) != (DWORD)VA(A_CHARMAP) || *(DWORD *)VA(DA(0x48b2cb)) != (DWORD)VA(A_FONT_TEX) ||
+                               *(DWORD *)VA(DA(0x48b04f)) != (DWORD)VA(A_PEN_X) || *(DWORD *)VA(DA(0x48b05a)) != (DWORD)VA(A_PEN_Y) ||
+                               rel_target(DA(0x48b2d0)) != A_BLIT || rel_target(DA(0x48b2a9)) != A_SET_TINT))
     {
-        jp_log("draw_ascii does not use the expected font / pen / blit routines\n");
+        if (verbose)
+            jp_log("draw_ascii does not use the expected font / pen / blit routines\n");
         g_va[I_DRAW_ASCII] = 0;
     }
+#undef DT
+#undef DA
     if (g_va[I_NAMED_PUSH] && (*(DWORD *)VA(A_NAMED_PUSH + 1) != (DWORD)VA(A_FMT_S_SPACE_S) ||
                                strcmp((const char *)VA(A_FMT_S_SPACE_S), "%s %s") != 0))
         g_va[I_NAMED_PUSH] = 0;
-    if (g_va[I_NAMED_CALL] && rel_target(A_NAMED_CALL) != kSteamVa[I_SPRINTF])
+    if (g_va[I_NAMED_CALL] && rel_target(A_NAMED_CALL) != tab[I_SPRINTF])
         g_va[I_NAMED_CALL] = 0;
     for (i = 0; i < I_COUNT; i++)
         if (!g_va[i] && i != I_SPRINTF && i != I_NAMED_PUSH && i != I_NAMED_CALL && i != I_FMT_S_SPACE_S)
             ok = 0;
-    jp_log("hook points: %s\n", ok ? "as expected (Steam build)" : "NOT as expected");
     return ok;
+}
+
+// Picks the build (Steam or GOG) whose addresses check out and fills g_va.
+static int resolve_addresses(int forceScan)
+{
+    int b;
+    (void)forceScan;
+    for (b = 0; b < (int)(sizeof kBuilds / sizeof kBuilds[0]); b++)
+        if (check_build(kBuilds[b].va, 0))
+        {
+            g_build = &kBuilds[b];
+            jp_log("hook points: as expected (%s build)\n", g_build->name);
+            return 1;
+        }
+    for (b = 0; b < (int)(sizeof kBuilds / sizeof kBuilds[0]); b++)
+    {
+        jp_log("checking against the %s build:\n", kBuilds[b].name);
+        check_build(kBuilds[b].va, 1);
+    }
+    memset(g_va, 0, sizeof g_va);
+    jp_log("hook points: NOT as expected\n");
+    return 0;
 }
 
 BOOL WINAPI DllMain(HINSTANCE inst, DWORD reason, LPVOID reserved)

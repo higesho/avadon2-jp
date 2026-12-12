@@ -1,24 +1,25 @@
 Avadon 2: The Corruption 日本語化パッチ __VERSION__
 ==========================================================
 
-Spiderweb Software の RPG「Avadon 2: The Corruption」（Steam 版）を日本語で遊べるようにする非公式パッチです。
+Spiderweb Software の RPG「Avadon 2: The Corruption」（Steam 版・GOG 版）を日本語で遊べるようにする非公式パッチです。
 会話・本・クエスト・アイテム名・画面の文字・地名など、ゲーム内のほぼすべての文章を日本語にします。
 
 紹介ページ: __PAGE_URL__
 
 
 ■ 対応しているゲーム
-  Steam 版 Avadon 2: The Corruption（アプリ番号 233310）専用です。
-  GOG 版・Humble 版など他のストアの版には対応していません。対応できない版では日本語化を自動で止め、
-  英語のまま普通に起動します。
+  Windows の Steam 版（アプリ番号 233310）と GOG 版の Avadon 2: The Corruption に対応しています。
+  起動時にどちらの版かを自動で見分けます。Humble 版など、それ以外の版は確認していません。
+  対応できない版では日本語化を自動で止め、英語のまま普通に起動します。
 
 
 ■ インストール
   ZIP の中身（dsound.dll、avadon2_jp.ini、avadon2_jp フォルダ）を、ゲームのフォルダ
   （Avadon 2.exe があるフォルダ）にそのままコピーするだけです。
-  ゲームのフォルダは、Steam でゲームを右クリック →「管理」→「ローカルファイルを閲覧」で開けます。
+  ゲームのフォルダは、Steam 版なら Steam でゲームを右クリック →「管理」→「ローカルファイルを閲覧」、
+  GOG 版なら GOG GALAXY でゲームの「管理」→「インストール」→「フォルダを表示」で開けます。
 
-  あとは Steam からゲームを起動してください。
+  あとはいつもどおりゲームを起動してください。
   初回の起動時に、お手元のゲームのファイルから日本語版のデータを作り、avadon2_jp\cache フォルダに保存します。
   ゲームの元のファイルは書き換えません。
 
@@ -36,7 +37,7 @@ Spiderweb Software の RPG「Avadon 2: The Corruption」（Steam 版）を日本
 ■ うまく動かないとき
   ・英語のままの場合: avadon2_jp\avadon2_jp.log を開き、「not translated」と出ていないか確認してください。
     ゲームのファイルが元と違う（更新された、別のMODで変更されている）と、そのファイルは英語のままになります。
-    Steam の「ゲームファイルの整合性を確認」を実行すると直ることがあります。
+    Steam の「ゲームファイルの整合性を確認」（GOG GALAXY では「インストールの確認・修復」）を実行すると直ることがあります。
   ・英語のまま起動する場合は、avadon2_jp\avadon2_jp.log に「NOT as expected」と出ていないか確認してください。
     お使いの Avadon 2.exe に対応できなかったことを示します（ゲームの更新や、他のストアの版など）。
 
@@ -50,6 +51,8 @@ Spiderweb Software の RPG「Avadon 2: The Corruption」（Steam 版）を日本
 
 
 ■ 更新履歴
+  v0.9.3（2026-12-12）
+    GOG 版に対応しました。訳文は前の版と同じです。
   v0.9.2（2026-12-11）
     訳文を原文と一文ずつ突き合わせて見直し、約 170 か所を直しました。意味の取り違え（"No checking out"、"You let me down"、"I think I just shifted one of my toes"、"Construct gives power!" など）、抜けていた文、地の文での「お前」、人物の口調の食い違い（斥候、ヤニック、ヴァロ、タキタなど）、名前と用語の表記ゆれ（蛮人、ゼファー、異形、水盤、トロイゼン・アームズ亭など）が主な内容です。技の Second Wind は「セカンドウインド」に直しました。
   v0.9.1（2026-11-24）

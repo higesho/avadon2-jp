@@ -1,6 +1,6 @@
 # Avadon 2: The Corruption 日本語化パッチ
 
-Spiderweb Software の RPG「Avadon 2: The Corruption」（Steam 版）を日本語で遊べるようにする非公式パッチです。会話・本・アイテム・画面の文字・地名まで、ゲーム内のほぼすべての文章を日本語にします。
+Spiderweb Software の RPG「Avadon 2: The Corruption」（Steam 版・GOG 版）を日本語で遊べるようにする非公式パッチです。会話・本・アイテム・画面の文字・地名まで、ゲーム内のほぼすべての文章を日本語にします。
 
 - **紹介ページ**: https://higesho.github.io/avadon2-jp/
 - **ダウンロード**: [Releases](https://github.com/higesho/avadon2-jp/releases/latest) の `Avadon2_JP_<版>.zip`
@@ -9,11 +9,11 @@ Spiderweb Software の RPG「Avadon 2: The Corruption」（Steam 版）を日本
 
 ## 使い方
 1. ZIP の中身（`dsound.dll`、`avadon2_jp.ini`、`avadon2_jp` フォルダ）をゲームのフォルダ（`Avadon 2.exe` のある場所）にコピーする
-2. Steam からゲームを起動する
+2. いつもどおりゲームを起動する
 
 ゲームの元のファイルは書き換えません。元に戻すときは、コピーしたファイルとフォルダを削除します。詳しくは ZIP 内の `avadon2_jp/README.txt` か紹介ページを見てください。
 
-Steam 版（Windows）専用です。GOG 版など他のストアの版には対応していません（対応できない版では日本語化を自動で止め、英語のまま起動します）。
+Windows の Steam 版と GOG 版に対応しています（起動時に版を自動で見分けます）。対応できない版では日本語化を自動で止め、英語のまま起動します。
 
 ## 翻訳の規模
 | 対象 | 件数 |
